@@ -43,6 +43,10 @@ jobs:
       - name: Build
         run: cmake --build build --config Release
 
+      # 配布用ファイルをインストール
+      - name: Install
+        run: cmake --install build --config Release --prefix dist/windows
+
       # 確認用　あとで消す
       - name: Check Install Directory
         run: |
