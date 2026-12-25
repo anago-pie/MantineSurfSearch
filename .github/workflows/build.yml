@@ -108,7 +108,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MantaineSurfSearch-linux-x64
+          name: MantineSurfSearch-linux-x64
           path: dist/MantineSurfSearch-linux-x64.tar.gz
           if-no-files-found: error
 
