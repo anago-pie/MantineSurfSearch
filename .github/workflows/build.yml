@@ -47,14 +47,6 @@ jobs:
       - name: Install
         run: cmake --install build --config Release --prefix dist/windows
 
-      # 確認用　あとで消す
-      - name: Check Install Directory
-        run: |
-          Write-Host "Current directory:"
-          Get-Location
-
-          Write-Host "dist directory:"
-          Get-ChildItem dist -Recurse -Force
 
       # ZIP作成
       - name: Package
@@ -71,6 +63,55 @@ jobs:
           name: MantineSurfSearch-windows-x64
           path: dist/MantineSurfSearch-windows-x64.zip
           if-no-files-found: error
+
+  build-linux:
+    runs-on: ubuntu-22.04
+
+    steps:
+      # ソースコードの取得
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Qtインストール
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.12.1'
+          host: linux
+          target: desktop
+          arch: linuc_gcc_64
+          cache: true
+          aqtsourse: 'git+https://github.com/miurahr/aqtinstall.git'
+          
+      # cmake
+      - name: Configure
+        run: |
+          cmake -S . -B build \
+            -DCMAKE_BUILD_TYPE=Release
+
+      # Releaseビルド
+      - name: Build
+        run: |
+          cmake --build build --parallel
+
+      # 配布用ファイルをインストール
+      - name: Install
+        run: cmake --install build --prefix dist/linux
+
+      # tar.gz圧縮
+      - name: Package
+        run: |
+          tar -czf dist/MantineSurfSearch-linux-x64.tar.gz \
+            -C dist/linux .
+
+      # Github Actionsの成果物として保存
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MantaineSurfSearch-linux-x64
+          path: dist/MantineSurfSearch-linux-x64.tar.gz
+          if-no-files-found: error
+          
 
 
 
