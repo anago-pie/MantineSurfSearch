@@ -43,6 +43,15 @@ jobs:
       - name: Build
         run: cmake --build build --config Release
 
+      # 確認用　あとで消す
+      - name: Check Install Directory
+        run: |
+          Write-Host "Current directory:"
+          Get-Location
+
+          Write-Host "dist directory:"
+          Get-ChildItem dist -Recurse -Force
+
       # ZIP作成
       - name: Package
         run: |
