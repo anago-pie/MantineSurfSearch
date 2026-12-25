@@ -18,6 +18,18 @@
 右の前後表のΔは、目標の波の消費数を0として、そこから消費がA回少なければ-A、多ければAが表示されます。
 
 
+## Linux版について
+追加で以下をインストールしてください:
+- libopengl0
+- libxcb-cursor0
+- libxkbcommon-x11-0
+- libxcb-icccm4
+- libxcb-keysyms1
+- libxcb-shape0
+- libxcb-xkb1
+- fonts-noto-cjk
+
+
 ## License and Copyright
 
 ### Original Code
