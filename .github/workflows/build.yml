@@ -19,7 +19,7 @@ jobs:
     steps:
       # ソースコードを取得
       - name: Checkout
-        uses: actions/checkout@4
+        uses: actions/checkout@v4
 
       # Qt 6.12,1(MSVC 2022/64bit)をインストール
       - name: Install Qt
@@ -57,6 +57,6 @@ jobs:
           name: MantineSurfSearch-windows-x64
           path: dist/MantineSurfSearch-windows-x64.zip
           if-no-files-found: error
-          
+
 
 
