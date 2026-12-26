@@ -25,6 +25,7 @@ void Calculate::calculate_waves(Course course_select, int search_limit){
   course = course_select;
   if(already_got_waveinfo) return;
   already_got_waveinfo=true;
+  result.clear();
 
   for(int i=0;i<search_limit;i++){
     WaveInfo wi;
