@@ -136,16 +136,21 @@ void MantineSurfSearch::on_searchResultTable_itemClicked(){
 
     int frame = stoi(search_table -> item(search_table -> currentRow(), 0) -> text().toStdString());
 
+    int target_row;
+
     for(int i=-nearby_width;i<=nearby_width;i++){
         if(i+frame<0 || i+frame>calc.get_current_search_width()) continue;
         insert_wave(nearby_table, calc.get_wave_info(frame+i), calc.course,i,-1);
+        if(i==0){
+            target_row = nearby_table -> rowCount()-1;
+        }
     }
 
     for(int i=0;i<10;i++){
-        nearby_table->item(nearby_width, i) -> setBackground(QBrush(QColor(255,215,215)));
+        nearby_table->item(target_row, i) -> setBackground(QBrush(QColor(255,215,215)));
     }
 
-    QTimer::singleShot(0, this,[nearby_table, nearby_width](){
-        nearby_table -> scrollToItem(nearby_table->item(nearby_width, 0), QAbstractItemView::PositionAtCenter);
+    QTimer::singleShot(0, this,[nearby_table, nearby_width, target_row](){
+        nearby_table -> scrollToItem(nearby_table->item(target_row, 0), QAbstractItemView::PositionAtCenter);
     });
 }
